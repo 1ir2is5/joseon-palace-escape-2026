@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마인크래프트 조선 궁궐 방탈출</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      color: #fff8e6;
+      background-color: #242925;
+      background-image: repeating-linear-gradient(
+        0deg, transparent 0 31px, #1c211e 31px 33px
+      );
+      font-family: "Malgun Gothic", system-ui, sans-serif;
+    }
+
+    main { width: min(880px, 96%); margin: 20px auto; }
+    header, form, nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header { justify-content: space-between; margin-bottom: 12px; }
+    h1 { font-size: clamp(20px, 4vw, 30px); margin: 0; }
+    figure { margin: 0; }
+    figure a { display: block; background: #191b18; }
+    img { width: 100%; height: auto; display: block; }
+
+    .panel {
+      padding: 14px;
+      background: #383d37;
+      border: 3px solid #161916;
+      box-shadow: inset 0 3px #62695f;
+    }
+
+    button, input, select {
+      min-height: 44px;
+      border-radius: 0;
+      font: inherit;
+    }
+
+    button, select {
+      padding: 8px 13px;
+      color: #fff;
+      background: #555c56;
+      border: 2px solid #171a17;
+      box-shadow: inset 2px 2px #899187, inset -2px -2px #343a34;
+      cursor: pointer;
+    }
+
+    button:active { transform: translateY(1px); }
+    :focus-visible { outline: 3px solid #ffdc76; outline-offset: 2px; }
+
+    input {
+      flex: 1 1 160px;
+      min-width: 0;
+      padding: 8px 12px;
+      color: white;
+      background: #191d19;
+      border: 2px solid #92998d;
+    }
+
+    .confirm {
+      background: #356f32;
+      box-shadow: inset 2px 2px #79ae63, inset -2px -2px #224d20;
+    }
+
+    #feedback { margin: 0; font-weight: bold; }
+    #feedback:not(:empty) { margin-top: 12px; }
+    #feedback[data-kind="ok"] { color: #adf38b; }
+    #feedback[data-kind="error"] { color: #ffc2a8; }
+    nav { margin-top: 10px; }
+    @media (max-width: 520px) {
+      main { width: 100%; margin: 10px auto; }
+      header { padding: 0 10px; }
+      form label { width: 100%; }
+    }
+
+    .mission-art {position:relative;max-width:1672px;margin:auto}
+    #missions {text-align:center}
+    .mission {position:absolute;width:23.325%;height:11.902%;padding:0;border:0;background:transparent;box-shadow:none;min-height:0}
+    .mission img {width:100%;height:100%;object-fit:fill}
+    .mission span {display:none;position:absolute;right:4%;bottom:3%;background:#222;color:white;padding:2px 8px;font-size:clamp(11px,1.7vw,24px)}
+    .mission.done img {filter:grayscale(1)}
+    .mission.done::after {content:"";position:absolute;right:2%;top:-12%;height:124%;aspect-ratio:1;background:url("assets/completed-stamp.png") center/contain no-repeat;pointer-events:none}
+    .mission:hover,.mission:focus-visible {outline:3px solid white;outline-offset:2px}
+    #back-home {position:absolute;left:40%;top:85.2%;width:20%;height:10%;border:0;padding:0;background:transparent;box-shadow:none;min-height:0}
+    .save-note {font-size:14px;color:#d2d7cd}
+    #slide {display:block;width:100%;height:auto;max-height:none}
+    #explanation {line-height:1.8}
+    @media(max-width:600px){.mission-art{min-width:0}.mission{min-height:24px}#slide{max-height:none} #mission-title{font-size:20px} }
+  </style>
+</head>
+<body>
+  <style>
+    #intro {
+      position:relative;
+      width:min(100%, 1672px);
+      margin:0 auto;
+      min-height:100svh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:#171e22;
+    }
+    .intro-art {position:relative;width:100%}
+    .intro-art img {width:100%;height:auto}
+    #start {
+      position:absolute;
+      left:50%;
+      bottom:9%;
+      transform:translateX(-50%);
+      width:27%;
+      min-width:260px;
+      max-width:90%;
+      min-height:100px;
+      padding:20px 44px;
+      font-size:clamp(24px,3.4vw,38px);
+      color:#ffffff;
+      background:#62a60d;
+      border:4px solid #16241c;
+      box-shadow:inset 3px 3px #83bf29,inset -3px -3px #356307,0 5px #203b08;
+    }
+    h1, button, select, label {
+      font-family:"Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-weight:900;
+    }
+    h1, button {text-shadow:2px 2px 0 #162019}
+    input {font-weight:700;font-size:18px}
+    .game-logo {width:clamp(140px,20vw,190px);max-width:100%;height:auto}
+    #start:active {transform:translate(-50%, 2px)}
+    @media (max-width:600px) {
+      #start {position:relative;left:auto;bottom:auto;transform:none;margin:10px auto 20px;display:block;width:80%;min-width:0;min-height:72px}
+      #start:active {transform:translateY(2px)}
+    }
+    .spark {position:fixed;pointer-events:none;z-index:10;width:7px;height:7px}
+
+    .mission-art {position:relative;max-width:1672px;margin:auto}
+    #missions {text-align:center}
+    .mission {position:absolute;width:23.325%;height:11.902%;padding:0;border:0;background:transparent;box-shadow:none;min-height:0}
+    .mission img {width:100%;height:100%;object-fit:fill}
+    .mission span {display:none;position:absolute;right:4%;bottom:3%;background:#222;color:white;padding:2px 8px;font-size:clamp(11px,1.7vw,24px)}
+    .mission.done img {filter:grayscale(1)}
+    .mission.done::after {content:"";position:absolute;right:2%;top:-12%;height:124%;aspect-ratio:1;background:url("assets/completed-stamp.png") center/contain no-repeat;pointer-events:none}
+    .mission:hover,.mission:focus-visible {outline:3px solid white;outline-offset:2px}
+    #back-home {position:absolute;left:40%;top:85.2%;width:20%;height:10%;border:0;padding:0;background:transparent;box-shadow:none;min-height:0}
+    .save-note {font-size:14px;color:#d2d7cd}
+    #slide {display:block;width:100%;height:auto;max-height:none}
+    #explanation {line-height:1.8}
+    @media(max-width:600px){.mission-art{min-width:0}.mission{min-height:24px}#slide{max-height:none} #mission-title{font-size:20px} }
+  </style>
+
+  <style>
+    /* Keep the puzzle and its controls together within the tablet viewport. */
+    main {width:min(1100px,100%);height:100vh;height:100dvh;margin:0 auto;padding:8px 12px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:6px;overflow:hidden}
+    main > header {margin:0;gap:8px;flex-wrap:nowrap}
+    main .game-logo {width:120px;max-height:58px;object-fit:contain}
+    #picker {max-width:65%;min-width:0;font-size:15px}
+    #mission-title {margin:0;font-size:clamp(16px,2.2vw,22px);line-height:1.3}
+    main > figure {grid-row:3;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center}
+    #slide {display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+    #explanation {grid-row:4;margin:0;padding:8px 12px;line-height:1.5;font-size:16px;max-height:23vh;max-height:23dvh;overflow:auto}
+    main > section.panel {grid-row:5;padding:8px 10px}
+    #lock {gap:6px}
+    #lock label {font-size:16px}
+    #lock input {flex:1 1 130px}
+    #feedback:not(:empty), #transition-note {margin:5px 0 0;line-height:1.35}
+    #transition-note:empty {display:none}
+    #actions {margin-top:6px}
+    #missions {height:100vh;height:100dvh;box-sizing:border-box;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden}
+    #missions .mission-art {width:min(100%,calc((100vh - 132px) * 1672 / 941));width:min(100%,calc((100dvh - 132px) * 1672 / 941));margin:0;flex:none}
+    #progress,.save-note {margin:0;line-height:1.3}
+    #reset-all {flex:none;min-height:44px}
+    #storage-note {margin:0;font-size:14px}
+    #intro {height:100vh;height:100dvh;min-height:0;overflow:hidden}
+    .intro-art {width:min(100%,calc(100vh * 1672 / 941));width:min(100%,calc(100dvh * 1672 / 941));margin:auto}
+    @media(max-width:600px) {
+      main {padding:6px;gap:4px}
+      main .game-logo {width:86px;max-height:44px}
+      #picker {font-size:14px;max-width:72%}
+      #lock label {flex-basis:100%;font-size:14px}
+      #lock input {flex-basis:calc(100% - 70px)}
+      #lock button {font-size:14px;padding:7px 10px}
+      #start {position:absolute;left:50%;bottom:8%;transform:translateX(-50%);margin:0;width:30%;min-width:140px;min-height:44px;padding:8px 16px;font-size:20px}
+      #start:active {transform:translate(-50%,2px)}
+      .save-note {font-size:12px}
+    }
+    /* Very short phone viewports may scroll instead of clipping controls. */
+    @media(max-height:430px) { main {min-height:430px;height:auto;overflow:visible;grid-template-rows:auto auto minmax(160px,1fr) auto auto} }
+  </style>
+  <section id="intro" aria-label="마인크래프트 에듀케이션 방탈출 챌린지 시작 화면">
+    <div class="intro-art">
+      <img src="assets/intro.png" width="1672" height="941"
+           alt="2026 제2회 마인크래프트 에듀케이션 방탈출 챌린지. 조선 궁궐 앞에 모인 마인크래프트 캐릭터들.">
+      <button id="start" type="button">시작하기</button>
+    </div>
+  </section>
+  <section id="missions" hidden aria-label="사건일지 선택">
+    <div class="mission-art">
+      <img src="assets/missions.png" width="1672" height="941" alt="사건일지 제1장부터 제6장까지 선택하는 궁궐 화면">
+      <button type="button" class="mission" data-mission="chapter-1" style="left:14.055023923444976%;top:51.009564293305%"><img src="assets/button-1.webp" alt=""></button><button type="button" class="mission" data-mission="chapter-2" style="left:38.57655502392344%;top:51.009564293305%"><img src="assets/button-2.webp" alt=""></button><button type="button" class="mission" data-mission="chapter-3" style="left:63.038277511961724%;top:51.009564293305%"><img src="assets/button-3.webp" alt=""></button><button type="button" class="mission" data-mission="chapter-4" style="left:14.055023923444976%;top:65.24973432518597%"><img src="assets/button-4.webp" alt=""></button><button type="button" class="mission" data-mission="chapter-5" style="left:38.57655502392344%;top:65.24973432518597%"><img src="assets/button-5.webp" alt=""></button><button type="button" class="mission" data-mission="chapter-6" style="left:63.038277511961724%;top:65.24973432518597%"><img src="assets/button-6.webp" alt=""></button>
+      <button type="button" id="back-home" aria-label="처음 화면으로 뒤로가기"></button>
+    </div>
+    <p id="progress" role="status"></p>
+    <button id="reset-all" type="button">전체 처음부터 다시</button>
+    <p class="save-note">완료 기록은 지금 사용하는 기기와 브라우저에 저장돼.</p>
+    <p id="storage-note" hidden>이 브라우저에서는 기록을 저장할 수 없어. 창을 닫으면 완료 표시가 사라질 수 있어.</p>
+  </section>
+  <main hidden>
+    <header>
+      <h1><img class="game-logo" src="assets/title.png" alt="2026 제2회 마인크래프트 에듀케이션 방탈출 챌린지"></h1>
+      <select id="picker" aria-label="문제 선택"></select>
+    </header>
+
+    <h2 id="mission-title" tabindex="-1"></h2><figure>
+      <img id="slide" alt="">
+    </figure>
+
+    <p id="explanation" class="panel" hidden></p>
+    <section class="panel" aria-label="암호 자물쇠">
+      <form id="lock">
+        <label for="answer">암호 입력</label>
+        <input id="answer" type="text" autocomplete="off"
+               enterkeyhint="go" placeholder="암호를 입력해 봐">
+        <button class="confirm" type="submit">확인</button>
+        <button id="hint" type="button">힌트 보기</button>
+        <button class="to-missions" type="button">사건일지 선택</button>
+      </form>
+      <p id="feedback" role="status" aria-live="polite"></p>
+      <p id="transition-note" role="status" aria-live="polite"></p>
+      <nav id="actions" aria-label="문제 이동" hidden>
+        <button id="next" type="button">홈</button><button class="to-missions" type="button">사건일지 선택</button>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    const puzzles = [["chapter-1", "사건일지 제1장 · 그림 암호", "1392", 23, 24], ["chapter-2", "사건일지 제2장 · 숫자 자물쇠", "1868", 38, 39], ["chapter-3", "사건일지 제3장 · 거래 암호", "1395", 44, 45], ["chapter-4", "사건일지 제4장 · 숨겨진 열쇠", "강녕전", null, null], ["chapter-5", "사건일지 제5장 · 기호 암호", "한성부", null, null], ["chapter-6", "사건일지 제6장 · 별과 하트", "35", 11, 12]];
+    puzzles.forEach((p,i) => puzzles[i] = {id:p[0],title:p[1],answer:p[2],question:`panel-hq-${i+1}`,hint:p[3],solution:p[4]});
+    const storageKey = "palace-six-missions-v1";
+    let completed = new Set();
+    try { const saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); if(Array.isArray(saved)) completed = new Set(saved.filter(id=>puzzles.some(p=>p.id===id))); } catch {}
+    function updateCompletion() {
+      document.querySelectorAll("[data-mission]").forEach(button => {
+        const done=completed.has(button.dataset.mission);
+        button.classList.toggle("done",done);
+        button.setAttribute("aria-label", `${puzzles.find(p=>p.id===button.dataset.mission).title}${done ? ", 완료" : ""}`);
+      });
+      document.getElementById("progress").textContent=`완료한 사건일지 ${completed.size} / 6`;
+    }
+    function showMissions() {
+      cancelSolutionTransition();
+      document.getElementById("intro").hidden=true;
+      document.querySelector("main").hidden=true;
+      document.getElementById("missions").hidden=false;
+      updateCompletion();
+      document.querySelector("[data-mission]").focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+    const byId = id => document.getElementById(id);
+    const picker = byId("picker");
+    const input = byId("answer");
+    const feedback = byId("feedback");
+    let current;
+    let view;
+    let solutionTimer = null;
+    function cancelSolutionTransition() {
+      clearTimeout(solutionTimer);
+      solutionTimer = null;
+      byId("transition-note").textContent = "";
+    }
+ let composing = false;
+ let ended = -Infinity;
+ input.addEventListener("compositionstart", () => composing = true);
+ input.addEventListener("compositionend", () => { composing = false; ended = performance.now(); });
+
+    function showSlide(mode) {
+      view = mode;
+      const page = String(current[mode]).padStart(2, "0");
+      const path = mode === "question" || !current[mode] ? `assets/${current.question}.webp` : `assets/p${page}.webp`;
+      const explanations={
+        "chapter-1": {solution:"암호는 1392! ‘짱구’에서 엄지손가락이 뜻하는 ‘짱’을 빼면 ‘구(9)’, ‘이불’에서 ‘불’을 빼면 ‘이(2)’가 남아. 앞의 13에 9와 2를 붙이면 1392야."},
+        "chapter-2": {solution:"암호는 1868! 덧셈 대신 같은 자리에 있는 숫자의 선을 겹쳐 봐. 1과 1은 1, 2와 4는 8, 5와 6은 6, 6과 3은 8이 되므로 1868이야."},
+        "chapter-3": {solution:"암호는 1395! 에메랄드로 시작해 1번 → 3번 → 9번 → 5번 가게 순서로 화살표를 따라가면 달항아리를 얻어. 방문한 가게 번호 네 개를 이어 쓰면 1395야."},
+        "chapter-4": {hint:"좀비들의 말 중 딱 하나만 거짓이 되는 건물을 찾아봐. 후보마다 네 문장을 확인해 봐!",solution:"암호는 강녕전! 근정전보다 위쪽에 있고, 연못이 없고, 이름이 ㄱ으로 시작해. ‘교태전으로 들어갔다’는 마지막 말만 거짓이야."},
+        "chapter-5": {hint:"기호표에서 글자를 둘러싼 선 모양과 점을 비교해 봐. 같은 모양에 들어 있는 자음과 모음을 순서대로 합쳐 봐!",solution:"암호는 한성부! 기호를 순서대로 풀면 ㅎ·ㅏ·ㄴ / ㅅ·ㅓ·ㅇ / ㅂ·ㅜ가 돼."},
+        "chapter-6": {solution:"암호는 35! 숫자를 영어로 썼을 때의 글자 수를 세는 규칙이야. 6은 six로 3글자, 7은 seven으로 5글자이므로 별은 3, 하트는 5야."}
+      };
+      byId("explanation").textContent = mode !== "question" ? explanations[current.id]?.[mode] || "" : "";
+      byId("explanation").hidden = !byId("explanation").textContent;
+      const labels = { question: "문제", hint: "힌트", solution: "정답 해설" };
+      byId("slide").alt = `${current.title} ${labels[mode]}`;
+      byId("slide").src = path;
+
+      byId("hint").textContent = mode === "hint" ? "문제로 돌아가기" : "힌트 보기";
+    }
+
+    function openPuzzle(id) {
+      cancelSolutionTransition();
+      current = puzzles.find(puzzle => puzzle.id === id) || puzzles[0];
+      byId("intro").hidden=true;
+      byId("missions").hidden=true;
+      document.querySelector("main").hidden=false;
+      picker.value = current.id;
+      byId("mission-title").textContent=current.title;
+      input.value = "";
+      input.inputMode = /^\d+$/.test(current.answer) ? "numeric" : "text";
+      feedback.textContent = "";
+      byId("lock").hidden = false;
+      byId("actions").hidden = true;
+      showSlide("question");
+
+      const url = new URL(location.href);
+      url.searchParams.set("q", current.id);
+      history.replaceState(null, "", url);
+    }
+
+    function normalize(value) {
+      return value.normalize("NFKC").replace(/\s+/g, "");
+    }
+
+    puzzles.forEach((puzzle, index) => {
+      picker.add(new Option(`${index + 1}. ${puzzle.title}`, puzzle.id));
+    });
+
+    picker.addEventListener("change", () => openPuzzle(picker.value));
+
+    byId("hint").addEventListener("click", () => {
+      feedback.textContent = "";
+      showSlide(view === "hint" ? "question" : "hint");
+    });
+
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter" && (composing || event.isComposing || event.keyCode === 229 || performance.now() - ended < 100)) {
+        event.preventDefault();
+      }
+    });
+
+    byId("lock").addEventListener("submit", event => {
+      event.preventDefault();
+      if (view === "success" || view === "solution" || composing || performance.now() - ended < 100) return;
+
+      const guess = normalize(input.value);
+      if (guess !== current.answer) {
+        showSlide("question"); feedback.dataset.kind = "error";
+        feedback.textContent = guess
+          ? "암호가 맞지 않아. 다시 시도해 봐!"
+          : "먼저 암호를 입력해 봐!";
+        input.focus();
+        input.select();
+        return;
+      }
+
+      completed.add(current.id);
+      try { localStorage.setItem(storageKey,JSON.stringify([...completed])); } catch { byId("storage-note").hidden=false; }
+      updateCompletion();
+      showSlide("question");
+      view = "success";
+      const solvedId = current.id;
+      if (!reduceMotion.matches) {
+        [0.19, 0.77, 0.45].forEach((position, index) => {
+          setTimeout(() => {
+            if (view === "success" && current.id === solvedId && !document.querySelector("main").hidden)
+              burst(innerWidth * position, innerHeight * (0.25 + index * 0.06), ["#ffdf71", "#74efab", "#ff9999", "#90ceff"]);
+          }, index * 180);
+        });
+      }
+      byId("lock").hidden = true;
+      feedback.dataset.kind = "ok";
+      feedback.textContent = "정답! 잠금이 풀렸어.";
+      byId("transition-note").textContent = "2초 뒤에 정답 해설을 보여줄게.";
+      byId("actions").hidden = false;
+      byId("next").textContent = "홈";
+      byId("next").focus();
+      solutionTimer = setTimeout(() => {
+        solutionTimer = null;
+        showSlide("solution");
+        byId("mission-title").textContent = `${current.title} · 정답 해설`;
+        byId("transition-note").textContent = "해설을 읽고 홈 또는 사건일지 선택 버튼을 눌러 줘.";
+        byId("mission-title").focus({preventScroll:true});
+        window.scrollTo(0, 0);
+      }, 2000);
+    });
+
+    function goHome() {
+      cancelSolutionTransition();
+      byId("missions").hidden=true;
+      document.querySelector("main").hidden = true;
+      byId("intro").hidden = false;
+      byId("start").focus({preventScroll:true});
+      window.scrollTo(0, 0);
+    }
+    byId("next").addEventListener("click", goHome);
+
+
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    function burst(x, y, palette) {
+      for (let index = 0; index < 42; index++) {
+        const spark = document.createElement("i");
+        const angle = index * Math.PI * 2 / 42;
+        const distance = 40 + Math.random() * 96;
+        spark.className = "spark";
+        spark.setAttribute("aria-hidden", "true");
+        Object.assign(spark.style, {left: x+"px", top: y+"px", background: palette[index % palette.length]});
+        document.body.append(spark);
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        spark.animate([{transform:"scale(1.3)"}, {transform:`translate(${dx}px,${dy}px)`,offset:.7},
+          {transform:`translate(${dx * 1.16}px,${dy + 22}px) scale(.3)`,opacity:0}],
+          {duration:700,easing:"ease-out",fill:"forwards"}).onfinish = () => spark.remove();
+      }
+    }
+    byId("start").addEventListener("click",showMissions);
+    byId("back-home").addEventListener("click",goHome);
+    byId("reset-all").addEventListener("click", () => {
+      cancelSolutionTransition();
+      completed.clear();
+      try { localStorage.removeItem(storageKey); } catch { byId("storage-note").hidden=false; }
+      updateCompletion();
+      input.value="";
+      feedback.textContent="";
+      byId("explanation").textContent="";
+      byId("explanation").hidden=true;
+      view="question";
+      const url = new URL(location.href);
+      url.searchParams.delete("q");
+      history.replaceState(null,"",url);
+      goHome();
+    });
+    document.querySelectorAll("[data-mission]").forEach(button=>button.addEventListener("click",()=>{ openPuzzle(button.dataset.mission); input.focus({preventScroll:true}); window.scrollTo(0,0); }));
+    document.querySelectorAll(".to-missions").forEach(button=>button.addEventListener("click",showMissions));
+    updateCompletion();
+    // A direct link keeps the common intro, and selects the requested mission when its button is used.
+    const requested = new URLSearchParams(location.search).get("q");
+    if(puzzles.some(p=>p.id===requested)) document.querySelector(`[data-mission="${requested}"]`).classList.add("requested");
+  </script>
+</body>
+</html>
